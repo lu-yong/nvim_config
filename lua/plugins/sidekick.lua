@@ -11,6 +11,9 @@ return {
     "folke/sidekick.nvim",
     opts = {
       cli = {
+        mux = {
+          enabled = true,
+        },
         win = {
           keys = {
             buffers       = { "<A-b>", "buffers"   , mode = "nt", desc = "open buffer picker" },
