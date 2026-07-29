@@ -12,12 +12,16 @@ return {
     opts = {
       cli = {
         mux = {
+          backend = "zellij",
           enabled = true,
         },
         win = {
           keys = {
             buffers       = { "<A-b>", "buffers"   , mode = "nt", desc = "open buffer picker" },
             files         = { "<A-f>", "files"     , mode = "nt", desc = "open file picker" },
+          },
+          split = {
+            width = 0.45,
           },
         },
       },
