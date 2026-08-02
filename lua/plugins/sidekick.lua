@@ -12,11 +12,15 @@ return {
     opts = {
       cli = {
         mux = {
-          backend = "zellij",
           enabled = true,
         },
         win = {
           keys = {
+            shift_cr = { "<S-cr>", function(self)
+              if self:is_running() then
+                vim.api.nvim_chan_send(self.job, "\x1b[13;2u")
+              end
+            end, mode = "t", desc = "csi-u shift+enter" },
             buffers       = { "<A-b>", "buffers"   , mode = "nt", desc = "open buffer picker" },
             files         = { "<A-f>", "files"     , mode = "nt", desc = "open file picker" },
           },
